@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能源币 Energy Coin - Powering the Future ⚡</title>
+    <meta name="description" content="能源币 Energy Coin - Powering the Future. One Block at a Time. Clean Energy meets Blockchain on BNB Smart Chain.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --yellow: #FFD700;
+            --cyan: #00D4FF;
+            --white: #ffffff;
+            --gray: #888;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ticker Tape */
+        .ticker {
+            background: linear-gradient(90deg, var(--yellow), var(--cyan), var(--yellow));
+            color: var(--bg-dark);
+            padding: 10px 0;
+            overflow: hidden;
+            font-weight: 700;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: ticker 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-content span {
+            padding: 0 50px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 40%);
+            animation: pulse-bg 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Energy wave animation */
+        .energy-waves {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            pointer-events: none;
+        }
+
+        .energy-wave {
+            position: absolute;
+            border: 2px solid var(--yellow);
+            border-radius: 50%;
+            opacity: 0;
+            animation: wave-expand 3s ease-out infinite;
+        }
+
+        .energy-wave:nth-child(1) { animation-delay: 0s; }
+        .energy-wave:nth-child(2) { animation-delay: 1s; }
+        .energy-wave:nth-child(3) { animation-delay: 2s; }
+
+        @keyframes wave-expand {
+            0% {
+                width: 100px;
+                height: 100px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0.8;
+            }
+            100% {
+                width: 600px;
+                height: 600px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+            }
+        }
+
+        /* Logo */
+        .logo {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 30px;
+        }
+
+        .logo-ring {
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            box-shadow:
+                0 0 30px rgba(0, 212, 255, 0.3),
+                0 0 60px rgba(255, 215, 0, 0.2),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
+            animation: logo-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes logo-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 0 60px rgba(255, 215, 0, 0.2), inset 0 0 30px rgba(255, 215, 0, 0.1); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.5), 0 0 80px rgba(255, 215, 0, 0.4), inset 0 0 40px rgba(255, 215, 0, 0.2); }
+        }
+
+        .logo-letter {
+            font-size: 80px;
+            font-weight: 900;
+            color: var(--yellow);
+            text-shadow:
+                0 0 20px var(--yellow),
+                0 0 40px var(--yellow),
+                0 0 60px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+
+        .bolt {
+            position: absolute;
+            font-size: 24px;
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+            animation: bolt-flash 1.5s ease-in-out infinite;
+        }
+
+        .bolt-1 { top: 15px; left: -25px; animation-delay: 0s; }
+        .bolt-2 { top: 15px; right: -25px; animation-delay: 0.5s; }
+        .bolt-3 { bottom: 20px; left: -20px; animation-delay: 0.25s; }
+        .bolt-4 { bottom: 20px; right: -20px; animation-delay: 0.75s; }
+
+        @keyframes bolt-flash {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--yellow), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--yellow), #FFA500);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cyan);
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Section styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--yellow), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Vision Section */
+        .vision {
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 215, 0, 0.03) 50%, transparent 100%);
+        }
+
+        .vision-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .vision-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .vision-highlight {
+            font-size: 2rem;
+            color: var(--yellow);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-top: 40px;
+            font-weight: 700;
+        }
+
+        /* Power Grid (Features) */
+        .power-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .power-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .power-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--yellow), var(--cyan));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .power-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--yellow);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.15);
+        }
+
+        .power-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .power-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .power-card h3 {
+            font-size: 1.3rem;
+            color: var(--yellow);
+            margin-bottom: 15px;
+        }
+
+        .power-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Meme Gallery */
+        .meme-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .meme-card {
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 2px dashed rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meme-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .meme-placeholder {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .meme-card:nth-child(2) .meme-placeholder { animation-delay: 0.5s; }
+        .meme-card:nth-child(3) .meme-placeholder { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .meme-card span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Roadmap */
+        .roadmap-container {
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .roadmap-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--yellow), var(--cyan));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .roadmap-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .roadmap-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .roadmap-content {
+            flex: 1;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            margin: 0 30px;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-content:hover {
+            border-color: var(--yellow);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .roadmap-dot {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-dark);
+            border: 4px solid var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            z-index: 10;
+        }
+
+        .roadmap-content h3 {
+            color: var(--yellow);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .roadmap-content p {
+            color: var(--gray);
+        }
+
+        .phase-spacer {
+            flex: 1;
+        }
+
+        /* How to Buy */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cyan), var(--yellow));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+
+        .step-card h3 {
+            color: var(--cyan);
+            margin-bottom: 15px;
+        }
+
+        .step-card p {
+            color: var(--gray);
+        }
+
+        /* Live Chart */
+        .chart-section {
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 212, 255, 0.03) 50%, transparent 100%);
+        }
+
+        .chart-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .chart-container iframe {
+            display: block;
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        .chart-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .chart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 2px solid var(--cyan);
+            border-radius: 10px;
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chart-link:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .chart-link span {
+            font-size: 1.2rem;
+        }
+
+        /* Community */
+        .community {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+        }
+
+        .community .section-title {
+            margin-bottom: 20px;
+        }
+
+        .cto-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--yellow), #FFA500);
+            color: var(--bg-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .community-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, var(--yellow), var(--cyan));
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .community-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.5);
+        }
+
+        .community-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 60px 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .contract-container {
+            margin-bottom: 30px;
+        }
+
+        .contract-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .contract-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-dark);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contract-address {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--yellow);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: var(--yellow);
+            color: var(--bg-dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .copy-btn:hover {
+            background: #fff;
+        }
+
+        .copy-btn.copied {
+            background: #00ff88;
+        }
+
+        .network-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #F3BA2F, #E8A300);
+            color: var(--bg-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .network-badge::before {
+            content: '🔶';
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 100px;
+            }
+
+            .logo {
+                width: 140px;
+                height: 140px;
+            }
+
+            .logo-letter {
+                font-size: 60px;
+            }
+
+            .bolt {
+                font-size: 18px;
+            }
+
+            .bolt-1 { left: -18px; }
+            .bolt-2 { right: -18px; }
+            .bolt-3 { left: -15px; }
+            .bolt-4 { right: -15px; }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .roadmap-line {
+                left: 30px;
+            }
+
+            .roadmap-item,
+            .roadmap-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 70px;
+            }
+
+            .roadmap-dot {
+                left: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .roadmap-content {
+                margin: 20px 0 0 0;
+            }
+
+            .phase-spacer {
+                display: none;
+            }
+
+            .contract-address {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--yellow);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particle-float 15s infinite linear;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Ticker Tape -->
+    <div class="ticker">
+        <div class="ticker-content">
+            <span>⚡ 能源币 ENERGY COIN ⚡ POWERING THE FUTURE 🔋 CLEAN ENERGY x CRYPTO 💡</span>
+            <span>⚡ 能源币 ENERGY COIN ⚡ POWERING THE FUTURE 🔋 CLEAN ENERGY x CRYPTO 💡</span>
+            <span>⚡ 能源币 ENERGY COIN ⚡ POWERING THE FUTURE 🔋 CLEAN ENERGY x CRYPTO 💡</span>
+            <span>⚡ 能源币 ENERGY COIN ⚡ POWERING THE FUTURE 🔋 CLEAN ENERGY x CRYPTO 💡</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="energy-waves">
+            <div class="energy-wave"></div>
+            <div class="energy-wave"></div>
+            <div class="energy-wave"></div>
+        </div>
+
+        <div class="logo">
+            <div class="logo-ring">
+                <span class="logo-letter">E</span>
+                <span class="bolt bolt-1">⚡</span>
+                <span class="bolt bolt-2">⚡</span>
+                <span class="bolt bolt-3">⚡</span>
+                <span class="bolt bolt-4">⚡</span>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>能源币 Energy Coin</h1>
+            <p class="tagline">Powering the Future. One Block at a Time. ⚡</p>
+            <div class="cta-buttons">
+                <a href="https://pancakeswap.finance/swap?outputCurrency=0xff13322caaff267988cdb980fddf7fc0c8d04444" target="_blank" class="btn btn-primary">Buy on PancakeSwap</a>
+                <a href="https://x.com/i/communities/2010616120286539863" target="_blank" class="btn btn-secondary">Join Community</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision" id="vision">
+        <h2 class="section-title">Why 能源币?</h2>
+        <div class="vision-content">
+            <p>The world faces an energy crisis. Innovation is the only way forward.</p>
+            <p>能源币 was born from a community discussion about merging clean energy solutions with blockchain technology.</p>
+            <p>More than a token — it's a symbol of the future. Where energy meets innovation. Where crypto powers change.</p>
+            <p>Join the energy revolution.</p>
+            <p class="vision-highlight">The future is electric. ⚡</p>
+        </div>
+    </section>
+
+    <!-- Power Grid (Features) -->
+    <section id="features">
+        <h2 class="section-title">The Power Grid</h2>
+        <div class="power-grid">
+            <div class="power-card">
+                <span class="power-icon">⚡</span>
+                <h3>Community Driven</h3>
+                <p>Born from X community discussions about energy innovation and crypto integration.</p>
+            </div>
+            <div class="power-card">
+                <span class="power-icon">🔋</span>
+                <h3>Energy Focused</h3>
+                <p>Inspired by sustainable power innovation and clean energy solutions.</p>
+            </div>
+            <div class="power-card">
+                <span class="power-icon">🌍</span>
+                <h3>Global Mission</h3>
+                <p>Addressing worldwide energy challenges through blockchain technology.</p>
+            </div>
+            <div class="power-card">
+                <span class="power-icon">🚀</span>
+                <h3>Future Ready</h3>
+                <p>Blockchain meets clean energy. The revolution starts here.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meme Gallery -->
+    <section id="memes">
+        <h2 class="section-title">Energy Memes</h2>
+        <div class="meme-gallery">
+            <div class="meme-card">
+                <span class="meme-placeholder">⚡🔋</span>
+                <span>Energy Meme #1</span>
+            </div>
+            <div class="meme-card">
+                <span class="meme-placeholder">💡🌍</span>
+                <span>Energy Meme #2</span>
+            </div>
+            <div class="meme-card">
+                <span class="meme-placeholder">🔌🚀</span>
+                <span>Energy Meme #3</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+        <h2 class="section-title">Roadmap</h2>
+        <div class="roadmap-container">
+            <div class="roadmap-line"></div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-content">
+                    <h3>Phase 1: ⚡ Ignition</h3>
+                    <p>Launch and community building. Spark the energy revolution.</p>
+                </div>
+                <div class="roadmap-dot">⚡</div>
+                <div class="phase-spacer"></div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="phase-spacer"></div>
+                <div class="roadmap-dot">🔋</div>
+                <div class="roadmap-content">
+                    <h3>Phase 2: 🔋 Power Up</h3>
+                    <p>Grow holders, spread awareness, build momentum.</p>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-content">
+                    <h3>Phase 3: 💡 Illuminate</h3>
+                    <p>Partnerships, viral growth, and global visibility.</p>
+                </div>
+                <div class="roadmap-dot">💡</div>
+                <div class="phase-spacer"></div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="phase-spacer"></div>
+                <div class="roadmap-dot">🌍</div>
+                <div class="roadmap-content">
+                    <h3>Phase 4: 🌍 Global Grid</h3>
+                    <p>Mass adoption. The energy revolution is complete.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy -->
+    <section id="how-to-buy">
+        <h2 class="section-title">How to Buy</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <span class="step-icon">👛</span>
+                <h3>Create a Wallet</h3>
+                <p>Download MetaMask or Trust Wallet and set up your BSC wallet.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <span class="step-icon">💰</span>
+                <h3>Get BNB</h3>
+                <p>Buy BNB from an exchange and transfer it to your wallet.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <span class="step-icon">🔄</span>
+                <h3>Swap for 能源币</h3>
+                <p>Connect to PancakeSwap and swap your BNB for 能源币.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chart -->
+    <section class="chart-section" id="chart">
+        <h2 class="section-title">Live Chart</h2>
+        <div class="chart-container">
+            <iframe
+                id="dextools-widget"
+                title="DEXTools Trading Chart"
+                src="https://www.dextools.io/widget-chart/en/bnb/pe-light/0x0ece01b7b1ad051cee9ab980bcdda78be70c9cb0?theme=dark&chartType=2&chartResolution=30&drawingToolbars=false&headerColor=0a0a0f&tvPlatformColor=0a0a0f&tvPaneColor=12121a">
+            </iframe>
+        </div>
+        <div class="chart-links">
+            <a href="https://dexscreener.com/bsc/0x0ece01b7b1ad051cee9ab980bcdda78be70c9cb0" target="_blank" class="chart-link">
+                <span>📊</span>
+                DexScreener
+            </a>
+            <a href="https://www.dextools.io/app/en/bnb/pair-explorer/0x0ece01b7b1ad051cee9ab980bcdda78be70c9cb0" target="_blank" class="chart-link">
+                <span>📈</span>
+                DEXTools
+            </a>
+            <a href="https://gmgn.ai/bsc/token/0xff13322caaff267988cdb980fddf7fc0c8d04444" target="_blank" class="chart-link">
+                <span>🔍</span>
+                GMGN
+            </a>
+            <a href="https://www.geckoterminal.com/bsc/pools/0x0ece01b7b1ad051cee9ab980bcdda78be70c9cb0" target="_blank" class="chart-link">
+                <span>🦎</span>
+                GeckoTerminal
+            </a>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section class="community" id="community">
+        <h2 class="section-title">Join the Energy Revolution</h2>
+        <div class="cto-badge">CTO - Community Takeover in Progress</div>
+        <br>
+        <a href="https://x.com/i/communities/2010616120286539863" target="_blank" class="community-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            Join Community on X
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="contract-container">
+            <p class="contract-label">Contract Address</p>
+            <div class="contract-box">
+                <span class="contract-address" id="contract">0xff13322caaff267988cdb980fddf7fc0c8d04444</span>
+                <button class="copy-btn" onclick="copyContract()">Copy</button>
+            </div>
+        </div>
+        <div class="network-badge">BNB Smart Chain</div>
+        <p class="copyright">© 能源币 Energy Coin — Powering the Future</p>
+    </footer>
+
+    <script>
+        // Copy contract address
+        function copyContract() {
+            const contract = document.getElementById('contract').textContent;
+            navigator.clipboard.writeText(contract).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+
+                // Random colors between yellow and cyan
+                const isYellow = Math.random() > 0.5;
+                particle.style.background = isYellow ? '#FFD700' : '#00D4FF';
+                particle.style.boxShadow = isYellow
+                    ? '0 0 10px #FFD700'
+                    : '0 0 10px #00D4FF';
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Intersection Observer for animations
+        function setupAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.power-card, .step-card, .roadmap-content, .meme-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setupAnimations();
+        });
+    </script>
+</body>
+</html>
